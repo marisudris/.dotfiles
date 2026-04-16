@@ -1,0 +1,184 @@
+format = """
+[](fg:surface)\
+$os\
+$username\
+[](fg:surface bg:pine)\
+$directory\
+[](fg:pine bg:surface)\
+$git_branch\
+$git_status\
+[](fg:surface bg:love)\
+$docker_context\
+[](fg:love)\
+$fill\
+[](fg:surface)\
+$c\
+$elixir\
+$elm\
+$golang\
+$haskell\
+$java\
+$julia\
+$nodejs\
+$nim\
+$rust\
+[](fg:pine-moon bg:surface)\
+$time\
+[ ](fg:pine-moon)\n\
+$character\
+"""
+command_timeout = 5000
+
+palette = "rose-pine-moon"
+
+[palettes.rose-pine-moon]
+overlay = '#393552'
+surface = '#2a273f'
+love = '#b4637a'
+gold = '#ea9d34'
+rose = '#d7827e'
+pine = '#286983'
+pine-moon = '#3e8fb0'
+foam = '#56949f'
+iris = '#907aa9'
+highlight = '#cecacd'
+
+[character]
+success_symbol = '[󱞪](fg:highlight) '
+error_symbol = '[✘](bold red) '
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""
+
+[os]
+disabled = false
+style = "bg:overlay"
+
+[username]
+show_always = true
+style_user = "bg:surface"
+style_root = "bg:surface"
+format = '[ $user ]($style)'
+
+[directory]
+style = "bg:pine"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+"Studies" = "󰲋 "
+
+[fill]
+style = "fg:overlay"
+symbol = " "
+
+[git_branch]
+#symbol = ""
+symbol = ""
+style = "bg:surface"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:surface"
+format = '[$all_status$ahead_behind ]($style)'
+up_to_date = '[ ✓ ](bg:surface fg:iris)'
+untracked = '[?\($count\)](bg:surface fg:gold)'
+stashed = '[\$](bg:overlay fg:iris)'
+modified = '[!\($count\)](bg:surface fg:gold)'
+renamed = '[»\($count\)](bg:surface fg:iris)'
+deleted = '[✘\($count\)](style)'
+staged = '[++\($count\)](bg:surface fg:gold)'
+ahead = '[⇡\(${count}\)](bg:surface fg:foam)'
+diverged = '⇕[\[](bg:surface fg:iris)[⇡\(${ahead_count}\)](bg:surface fg:foam)[⇣\(${behind_count}\)](bg:surface fg:rose)[\]](bg:surface fg:iris)'
+behind = '[⇣\(${count}\)](bg:surface fg:rose)'
+
+[c]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[docker_context]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol $context ]($style)$path'
+
+[elixir]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[elm]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[golang]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[julia]
+symbol = " "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = "󰎙 "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = "󰆥 "
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[python]
+symbol = ' '
+style = "bg:surface"
+format = '[(\($virtualenv\) )]($style)'
+
+[rust]
+symbol = ""
+style = "bg:surface"
+format = '[ $symbol ($version) ]($style)'
+
+[time]
+disabled = false
+time_format = "%R" # Hour:Minute Format
+style = "bg:pine-moon fg:bold"
+format = '[ $time ]($style)'
